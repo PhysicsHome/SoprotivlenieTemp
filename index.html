@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Открытие зависимости сопротивления от температуры</title>
+  <title>Проводник: измерения</title>
   <style>
     :root{
       --bg:#f6f7fb;
@@ -12,8 +12,6 @@
       --muted:#475569;
       --line:#e2e8f0;
       --accent:#2563eb;
-      --good:#16a34a;
-      --warn:#f59e0b;
       --shadow: 0 8px 24px rgba(15,23,42,.08);
       --radius:16px;
     }
@@ -25,26 +23,10 @@
       color:var(--text);
       background:var(--bg);
     }
-    .wrap{
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 12px 12px 18px;
-    }
-    header{
-      padding: 6px 2px 10px;
-    }
-    h1{
-      margin:0;
-      font-size: 18px;
-      line-height: 1.2;
-      letter-spacing: .2px;
-    }
-    .sub{
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.25;
-    }
+    .wrap{max-width: 920px; margin:0 auto; padding:12px 12px 18px;}
+    header{padding:6px 2px 10px;}
+    h1{margin:0; font-size:18px; line-height:1.2;}
+    .sub{margin-top:6px; color:var(--muted); font-size:13px; line-height:1.25;}
 
     .card{
       background: var(--card);
@@ -55,49 +37,27 @@
     }
     .stack{display:flex; flex-direction:column; gap:12px;}
 
-    /* phone-first: one column */
-    .grid{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
+    /* phone-first */
+    .grid{display:flex; flex-direction:column; gap:12px;}
 
-    .row{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      flex-wrap:wrap;
-    }
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
     .btn{
       appearance:none;
       border:1px solid var(--line);
-      background: #fff;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
+      background:#fff;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:900;
+      font-size:16px;
+      color:var(--text);
       box-shadow: 0 2px 10px rgba(15,23,42,.06);
       touch-action: manipulation;
     }
-    .btn.primary{
-      background: var(--accent);
-      color:#fff;
-      border-color: transparent;
-    }
+    .btn.primary{background:var(--accent); color:#fff; border-color:transparent;}
     .btn:active{transform: translateY(1px)}
-    .btn:disabled{opacity:.55}
 
-    .readout{
-      display:flex;
-      flex-direction:column;
-      gap: 8px;
-    }
-    .bigR{
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: .2px;
-    }
+    .readout{display:flex; flex-direction:column; gap:8px;}
+    .bigR{font-size:28px; font-weight:950; letter-spacing:.2px;}
     .kv{
       display:grid;
       grid-template-columns: 1fr 1fr;
@@ -106,75 +66,67 @@
       color: var(--muted);
     }
     .kv b{color: var(--text)}
-    .note{
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.2;
-      padding-top: 4px;
-    }
-    .note b{color: var(--good)}
 
-    label{
-      display:block;
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .ctrl{
-      display:flex;
-      flex-direction:column;
-      gap: 10px;
-    }
+    label{display:block; font-size:14px; font-weight:950; margin-bottom:6px;}
+    .ctrl{display:flex; flex-direction:column; gap:10px;}
     .control{
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fff;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
     }
     .control .top{
       display:flex;
       justify-content:space-between;
       align-items:baseline;
       gap:10px;
-      margin-bottom: 8px;
+      margin-bottom:8px;
     }
-    .val{
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 800;
-      white-space:nowrap;
-    }
+    .val{font-size:14px; color:var(--muted); font-weight:950; white-space:nowrap;}
 
-    input[type="range"]{
-      width:100%;
-      accent-color: var(--accent);
-      height: 34px; /* bigger for touch */
-    }
+    input[type="range"]{width:100%; accent-color: var(--accent); height:34px;}
     select{
       width:100%;
-      font-size: 16px;
-      padding: 12px 12px;
-      border-radius: 14px;
+      font-size:16px;
+      padding:12px 12px;
+      border-radius:14px;
       border:1px solid var(--line);
       background:#fff;
     }
 
-    .canvasBox{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-    }
+    .canvasBox{display:flex; flex-direction:column; gap:10px;}
     canvas{
       width:100%;
-      height:auto;
-      border-radius: 14px;
-      border: 1px solid var(--line);
+      border-radius:14px;
+      border:1px solid var(--line);
       background: linear-gradient(180deg,#ffffff,#fbfcff);
-      touch-action: none; /* prevent scroll while touching canvas */
+      touch-action:none;
       display:block;
     }
 
-    /* desktop/tablet enhancement */
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .tab{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:950;
+      font-size:14px;
+      color:var(--text);
+      touch-action: manipulation;
+    }
+    .tab.active{
+      background: rgba(37,99,235,.12);
+      border-color: rgba(37,99,235,.35);
+      color: #0f172a;
+    }
+
     @media (min-width: 880px){
       .grid{
         display:grid;
@@ -182,40 +134,31 @@
         align-items:start;
       }
     }
-
-    .toast{
-      font-size: 13px;
-      color: var(--muted);
-      background:#f8fafc;
-      border: 1px dashed var(--line);
-      padding: 10px;
-      border-radius: 14px;
-    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Лаборатория открытия: сопротивление металла и температура</h1>
-      <div class="sub">Меняй температуру и параметры проводника. След на графике появляется по мере изменения T. Формулы не показываются.</div>
+      <h1>Симуляция: проводник и измерения</h1>
+      <div class="sub">Меняй параметры и наблюдай показания и графики.</div>
     </header>
 
     <div class="grid">
-      <!-- LEFT: animation + readout -->
+      <!-- LEFT -->
       <div class="card stack">
         <div class="canvasBox">
           <canvas id="simCanvas" aria-label="Анимация проводника"></canvas>
+
           <div class="readout">
             <div class="bigR" id="Rbig">R = 0.00 Ω</div>
-            <div class="kv" id="kv">
+            <div class="kv">
               <div><b>Материал:</b> <span id="matName">—</span></div>
               <div><b>T:</b> <span id="Tval">—</span></div>
               <div><b>L:</b> <span id="Lval">—</span></div>
               <div><b>S:</b> <span id="Sval">—</span></div>
               <div><b>m:</b> <span id="mval">—</span></div>
-              <div><b>q:</b> <span id="qconst">const</span></div>
+              <div><b>ρ:</b> <span id="rhoval">—</span></div>
             </div>
-            <div class="note"><b>Проверка:</b> R не меняется при изменении массы m.</div>
           </div>
         </div>
 
@@ -223,15 +166,13 @@
           <button class="btn primary" id="btnRun">Старт</button>
           <button class="btn" id="btnReset">Сброс</button>
         </div>
-
-        <div class="toast" id="toast" style="display:none;"></div>
       </div>
 
-      <!-- RIGHT: controls -->
+      <!-- RIGHT -->
       <div class="card">
         <div class="ctrl">
           <div>
-            <label for="matSelect">Материал проводника</label>
+            <label for="matSelect">Материал</label>
             <select id="matSelect">
               <option value="cu">Медь</option>
               <option value="al">Алюминий</option>
@@ -244,12 +185,13 @@
               <label for="T">T — температура</label>
               <div class="val" id="Tread">20 °C</div>
             </div>
-            <input id="T" type="range" min="-20" max="200" step="1" value="20">
+            <!-- теперь можно дойти до абсолютного нуля (в °C) -->
+            <input id="T" type="range" min="-273" max="200" step="1" value="20">
           </div>
 
           <div class="control">
             <div class="top">
-              <label for="L">L — длина проводника</label>
+              <label for="L">L — длина</label>
               <div class="val" id="Lread">1.00 м</div>
             </div>
             <input id="L" type="range" min="0.2" max="3.0" step="0.01" value="1.00">
@@ -265,7 +207,7 @@
 
           <div class="control">
             <div class="top">
-              <label for="m">m — масса проводника</label>
+              <label for="m">m — масса</label>
               <div class="val" id="mread">0.20 кг</div>
             </div>
             <input id="m" type="range" min="0.05" max="1.00" step="0.01" value="0.20">
@@ -277,11 +219,11 @@
     <!-- GRAPH -->
     <div class="card" style="margin-top:12px;">
       <div class="canvasBox">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
-          <div style="font-weight:900; font-size:16px;">График R(T) — след строится по мере изменения температуры</div>
-          <div style="color:var(--muted); font-size:13px;">Совет: веди ползунок T вверх/вниз и смотри, как меняется наклон.</div>
+        <div class="tabs" role="tablist" aria-label="Выбор графика">
+          <button class="tab active" id="tabR" role="tab" aria-selected="true">График R</button>
+          <button class="tab" id="tabRho" role="tab" aria-selected="false">График ρ</button>
         </div>
-        <canvas id="graphCanvas" aria-label="График R от T"></canvas>
+        <canvas id="graphCanvas" aria-label="График"></canvas>
       </div>
     </div>
   </div>
@@ -290,14 +232,15 @@
 (() => {
   "use strict";
 
-  /* =========================
-     UI references
-  ========================== */
+  /* ===================== UI ===================== */
   const simCanvas = document.getElementById('simCanvas');
   const graphCanvas = document.getElementById('graphCanvas');
 
   const btnRun = document.getElementById('btnRun');
   const btnReset = document.getElementById('btnReset');
+
+  const tabR = document.getElementById('tabR');
+  const tabRho = document.getElementById('tabRho');
 
   const matSelect = document.getElementById('matSelect');
   const Tslider = document.getElementById('T');
@@ -311,172 +254,202 @@
   const Lval = document.getElementById('Lval');
   const Sval = document.getElementById('Sval');
   const mval = document.getElementById('mval');
+  const rhoval = document.getElementById('rhoval');
 
   const Tread = document.getElementById('Tread');
   const Lread = document.getElementById('Lread');
   const Sread = document.getElementById('Sread');
   const mread = document.getElementById('mread');
 
-  const toast = document.getElementById('toast');
-
-  /* =========================
-     Material data (approx.)
-     (Used only in code; no formulas shown in UI)
-  ========================== */
-  const T0 = 20; // базовая температура
+  /* ===================== Materials (approx) ===================== */
+  const T0 = 20;                 // базовая температура в коде (°C)
+  const ABS_ZERO_C = -273.15;    // абсолютный ноль в °C
   const materials = {
-    cu: { name: "Медь", rho0: 1.68e-8, alpha: 0.0039 },
+    cu: { name: "Медь",     rho0: 1.68e-8, alpha: 0.0039 },
     al: { name: "Алюминий", rho0: 2.82e-8, alpha: 0.0040 },
-    fe: { name: "Железо", rho0: 9.70e-8, alpha: 0.0050 },
+    fe: { name: "Железо",   rho0: 9.70e-8, alpha: 0.0050 },
   };
 
-  /* =========================
-     State
-  ========================== */
+  /* ===================== State ===================== */
   let running = false;
-  let time = 0;
+  let lastNow = 0;
 
-  // trace points for R(T) drawn "следом"
-  // each point: {T, R}
-  let trace = [];
+  // Один «след» точек (T, R, rho) — строится по мере изменения T
+  let trace = []; // [{T, R, rho}]
+  let lastTRecorded = null;
 
-  // canvas sizes with DPR
+  // Текущий активный график
+  // "R" или "rho"
+  let graphMode = "R";
+
+  // Canvas stores (DPR-aware)
   let sim = { ctx: null, w: 0, h: 0, dpr: 1 };
   let gr = { ctx: null, w: 0, h: 0, dpr: 1 };
 
   // electrons for animation
   const electrons = [];
-  const ELECTRON_COUNT_BASE = 110; // will be scaled with "S" a little
-  let lastNow = 0;
+  const ELECTRON_COUNT_BASE = 110;
 
-  /* =========================
-     Helpers
-  ========================== */
+  /* ===================== Helpers ===================== */
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t){ return a + (b - a) * t; }
 
   function formatOhm(R){
+    if (R === 0) return "0.00 Ω";
     if (R < 1) return (R * 1000).toFixed(1) + " мΩ";
     if (R < 100) return R.toFixed(2) + " Ω";
     return R.toFixed(1) + " Ω";
   }
 
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.style.display = 'block';
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toast.style.display = 'none', 1800);
+  function formatRho(rho){
+    if (rho === 0) return "0 Ω·м";
+    if (rho < 1e-6) return (rho * 1e9).toFixed(1) + " нΩ·м";
+    if (rho < 1e-3) return (rho * 1e6).toFixed(3) + " мкΩ·м";
+    return rho.toExponential(3) + " Ω·м";
   }
 
-  /* =========================
-     Physics core (internal)
-  ========================== */
+  function fmtYTick_R(y){
+    if (y === 0) return "0";
+    if (y < 1) return (y*1000).toFixed(0) + "мΩ";
+    if (y < 10) return y.toFixed(2);
+    if (y < 100) return y.toFixed(1);
+    return y.toFixed(0);
+  }
+
+  function fmtYTick_rho(y){
+    if (y === 0) return "0";
+    if (y < 1e-6) return (y*1e9).toFixed(0) + "н";
+    return (y*1e6).toFixed(1) + "мк";
+  }
+
+  /* ===================== Physics (inside code) ===================== */
   function getParams(){
     const matKey = matSelect.value;
     const mat = materials[matKey];
 
-    const T = parseFloat(Tslider.value); // °C
-    const L = parseFloat(Lslider.value); // m
+    let T = parseFloat(Tslider.value);     // °C
+    const L = parseFloat(Lslider.value);   // m
     const S_mm2 = parseFloat(Sslider.value); // mm^2
-    const m = parseFloat(mslider.value); // kg (does not affect R)
+    const m = parseFloat(mslider.value);   // kg (does not affect R)
 
-    // convert area to m^2
-    const S = S_mm2 * 1e-6;
+    // clamp temperature to absolute zero
+    if (T < ABS_ZERO_C) T = ABS_ZERO_C;
 
-    // temperature-dependent resistivity (simple linear model)
-    let rho = mat.rho0 * (1 + mat.alpha * (T - T0));
-    rho = Math.max(rho, mat.rho0 * 0.2); // safety (avoid negative at low T)
+    const S = S_mm2 * 1e-6; // m^2
 
-    // resistance from geometry + material
-    const R = rho * (L / S);
+    // rho(T) model + absolute zero condition
+    let rho;
+    if (T <= ABS_ZERO_C + 1e-9){
+      rho = 0; // requirement: at absolute zero resistance becomes zero
+    } else {
+      rho = mat.rho0 * (1 + mat.alpha * (T - T0));
+      rho = Math.max(0, rho); // no negative
+    }
 
-    return { matKey, mat, T, L, S_mm2, S, m, R };
+    const R = (rho === 0) ? 0 : rho * (L / S);
+
+    return { matKey, mat, T, L, S_mm2, S, m, rho, R };
   }
 
-  /* =========================
-     Resize (DPR-aware)
-  ========================== */
-  function resizeCanvas(canvas, store){
+  /* ===================== DPR resize ===================== */
+  function resizeCanvas(canvas, store, cssH){
     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
-    const rect = canvas.getBoundingClientRect();
-
-    // set CSS aspect ratio by fixed height rules
-    // (phone-first: make them tall enough)
-    const cssW = Math.max(280, rect.width);
-    let cssH = 260;
-    if (canvas === graphCanvas) cssH = 280;
-
     canvas.style.height = cssH + "px";
-
-    const rect2 = canvas.getBoundingClientRect();
-    const W = Math.max(1, Math.round(rect2.width * dpr));
-    const H = Math.max(1, Math.round(rect2.height * dpr));
-
+    const rect = canvas.getBoundingClientRect();
+    const W = Math.max(1, Math.round(rect.width * dpr));
+    const H = Math.max(1, Math.round(rect.height * dpr));
     if (canvas.width !== W || canvas.height !== H){
       canvas.width = W;
       canvas.height = H;
     }
-
-    store.w = W;
-    store.h = H;
-    store.dpr = dpr;
+    store.w = W; store.h = H; store.dpr = dpr;
   }
 
   function resizeAll(){
-    resizeCanvas(simCanvas, sim);
-    resizeCanvas(graphCanvas, gr);
+    resizeCanvas(simCanvas, sim, 260);
+    resizeCanvas(graphCanvas, gr, 300);
   }
 
-  /* =========================
-     Electrons init
-  ========================== */
+  /* ===================== Electrons (visual) ===================== */
   function resetElectrons(){
     electrons.length = 0;
     const { S_mm2 } = getParams();
-
-    // scale count a bit with S, but keep within reasonable bounds
     const count = Math.round(clamp(ELECTRON_COUNT_BASE * (S_mm2 / 2.0), 60, 260));
-
-    for (let i = 0; i < count; i++){
-      electrons.push({
-        x: Math.random(),
-        y: Math.random(),
-        vx: 0,
-        vy: 0
-      });
+    for (let i=0;i<count;i++){
+      electrons.push({ x: Math.random(), y: Math.random(), vx:0, vy:0 });
     }
   }
 
-  /* =========================
-     Graph trace logic
-     (builds as user changes temperature)
-  ========================== */
-  function clearTrace(reason){
-    trace = [];
-    // seed with current point for a clean start
+  /* ===================== Trace handling (smooth) ===================== */
+  function clearTrace(){
     const p = getParams();
-    trace.push({ T: p.T, R: p.R });
-    if (reason) showToast("График очищен: " + reason);
+    trace = [{ T: p.T, R: p.R, rho: p.rho }];   // starts from initial value
+    lastTRecorded = p.T;
   }
 
-  function pushTracePoint(){
+  // Add points smoothly even if T jumps: fill intermediate integer steps
+  function pushTraceSmooth(){
     const p = getParams();
-    const last = trace[trace.length - 1];
-    if (!last){
-      trace.push({ T: p.T, R: p.R });
+    if (lastTRecorded === null){
+      clearTrace();
       return;
     }
-    // add point only if T changed at least 1°C or R changed meaningfully
-    if (Math.abs(p.T - last.T) >= 1 || Math.abs(p.R - last.R) > 1e-4){
-      trace.push({ T: p.T, R: p.R });
-      // limit trace length (keep fast)
-      if (trace.length > 800) trace.shift();
+
+    const Tnew = p.T;
+    const Told = lastTRecorded;
+
+    if (Tnew === Told){
+      // update last point values for same T (in case params changed)
+      trace[trace.length - 1] = { T: Tnew, R: p.R, rho: p.rho };
+      return;
     }
+
+    // step at 1°C increments to make the polyline smooth and stable
+    const step = (Tnew > Told) ? 1 : -1;
+    let Tcur = Told;
+
+    // if difference is huge, still fill (bounded)
+    const maxSteps = 600;
+    let steps = 0;
+
+    while (Math.round(Tcur) !== Math.round(Tnew) && steps < maxSteps){
+      Tcur += step;
+      const pt = computeAtT(Tcur);
+      trace.push(pt);
+      steps++;
+    }
+
+    // ensure exact final point
+    trace.push({ T: Tnew, R: p.R, rho: p.rho });
+
+    if (trace.length > 1200) trace.splice(0, trace.length - 1200);
+    lastTRecorded = Tnew;
   }
 
-  /* =========================
-     UI update
-  ========================== */
+  function computeAtT(T){
+    // compute R and rho at a given temperature (for smoothing)
+    const matKey = matSelect.value;
+    const mat = materials[matKey];
+
+    const L = parseFloat(Lslider.value);
+    const S_mm2 = parseFloat(Sslider.value);
+    const S = S_mm2 * 1e-6;
+
+    let Tc = T;
+    if (Tc < ABS_ZERO_C) Tc = ABS_ZERO_C;
+
+    let rho;
+    if (Tc <= ABS_ZERO_C + 1e-9){
+      rho = 0;
+    } else {
+      rho = mat.rho0 * (1 + mat.alpha * (Tc - T0));
+      rho = Math.max(0, rho);
+    }
+    const R = (rho === 0) ? 0 : rho * (L / S);
+    return { T: Tc, R, rho };
+  }
+
+  /* ===================== UI readouts ===================== */
   function updateReadouts(){
     const p = getParams();
     matName.textContent = p.mat.name;
@@ -490,191 +463,12 @@
     Lval.textContent = `${p.L.toFixed(2)} м`;
     Sval.textContent = `${p.S_mm2.toFixed(2)} мм²`;
     mval.textContent = `${p.m.toFixed(2)} кг`;
+    rhoval.textContent = formatRho(p.rho);
 
     Rbig.textContent = `R = ${formatOhm(p.R)}`;
   }
 
-  /* =========================
-     Drawing: simulation
-  ========================== */
-  function drawSim(dt){
-    const ctx = sim.ctx;
-    const W = sim.w, H = sim.h;
-    ctx.clearRect(0,0,W,H);
-
-    const p = getParams();
-
-    // layout constants
-    const pad = 18 * sim.dpr;
-    const centerY = H * 0.55;
-
-    // conductor size from L and S (visual scaling)
-    const Lnorm = (p.L - 0.2) / (3.0 - 0.2);
-    const Snorm = (p.S_mm2 - 0.5) / (10 - 0.5);
-
-    const wireLen = lerp(W * 0.58, W * 0.88, clamp(Lnorm,0,1));
-    const wireTh  = lerp(H * 0.09, H * 0.22, clamp(Snorm,0,1));
-
-    const wireX = (W - wireLen) * 0.5;
-    const wireY = centerY - wireTh * 0.5;
-
-    // background subtle grid
-    ctx.save();
-    ctx.globalAlpha = 0.06;
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 1 * sim.dpr;
-    const step = 22 * sim.dpr;
-    for (let x=0; x<=W; x+=step){
-      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
-    }
-    for (let y=0; y<=H; y+=step){
-      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-    }
-    ctx.restore();
-
-    // wire body
-    ctx.save();
-    ctx.fillStyle = "#e5e7eb";
-    ctx.strokeStyle = "#94a3b8";
-    ctx.lineWidth = 2 * sim.dpr;
-    roundRect(ctx, wireX, wireY, wireLen, wireTh, 14 * sim.dpr);
-    ctx.fill();
-    ctx.stroke();
-
-    // terminals
-    const termW = 16 * sim.dpr;
-    ctx.fillStyle = "#cbd5e1";
-    ctx.fillRect(wireX - termW, wireY + wireTh*0.25, termW, wireTh*0.5);
-    ctx.fillRect(wireX + wireLen, wireY + wireTh*0.25, termW, wireTh*0.5);
-    ctx.restore();
-
-    // thermometer bar (visual T)
-    drawThermometer(ctx, W - pad*1.2, pad*1.1, H*0.55, p.T);
-
-    // "current direction" arrow (conventional) - left to right
-    ctx.save();
-    ctx.strokeStyle = "#2563eb";
-    ctx.fillStyle = "#2563eb";
-    ctx.lineWidth = 3 * sim.dpr;
-    const ax1 = wireX + wireLen*0.15;
-    const ax2 = wireX + wireLen*0.85;
-    const ay = wireY - 20 * sim.dpr;
-    drawArrow(ctx, ax1, ay, ax2, ay, 10*sim.dpr);
-    ctx.font = `${14*sim.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("I", (ax1+ax2)/2, ay - 4*sim.dpr);
-    ctx.restore();
-
-    // electron animation inside wire
-    // temperature affects jitter (more T => more random), resistance affects drift (more R => less drift)
-    const Tn = clamp((p.T + 20) / 220, 0, 1); // normalize for visuals
-    const jitter = lerp(0.12, 0.55, Tn) * sim.dpr; // px per frame-ish
-    const driftBase = 0.45; // visual base
-    const drift = (driftBase / (1 + p.R * 12)) * sim.dpr; // higher R => smaller drift
-    // electrons move opposite to conventional current: right-to-left
-    const driftVX = -drift;
-
-    // update electrons only when running; still draw when paused
-    if (running){
-      for (const e of electrons){
-        // thermal jitter
-        const rx = (Math.random()*2 - 1) * jitter;
-        const ry = (Math.random()*2 - 1) * jitter;
-
-        // smooth motion
-        e.vx = 0.85 * e.vx + 0.15 * (driftVX + rx);
-        e.vy = 0.85 * e.vy + 0.15 * ry;
-
-        // position in normalized [0..1] space
-        const px = e.vx / (wireLen);
-        const py = e.vy / (wireTh);
-
-        e.x += px * dt * 60;
-        e.y += py * dt * 60;
-
-        // wrap within the conductor region
-        if (e.x < 0) e.x += 1;
-        if (e.x > 1) e.x -= 1;
-        e.y = clamp(e.y, 0, 1);
-        // reflect on top/bottom
-        if (e.y <= 0.001 || e.y >= 0.999) e.vy *= -0.6;
-      }
-    }
-
-    // draw electrons
-    ctx.save();
-    // make electrons more "crowded" when S is bigger by using full count already
-    ctx.fillStyle = "#0f172a";
-    ctx.globalAlpha = 0.75;
-    for (const e of electrons){
-      const ex = wireX + e.x * wireLen;
-      const ey = wireY + e.y * wireTh;
-      ctx.beginPath();
-      ctx.arc(ex, ey, 2.2*sim.dpr, 0, Math.PI*2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // overlay: "collisions" hint dots (more at higher T)
-    ctx.save();
-    ctx.globalAlpha = lerp(0.05, 0.22, Tn);
-    ctx.fillStyle = "#f59e0b";
-    const sparks = Math.round(lerp(6, 24, Tn));
-    for (let i=0;i<sparks;i++){
-      const sx = wireX + Math.random()*wireLen;
-      const sy = wireY + Math.random()*wireTh;
-      ctx.beginPath();
-      ctx.arc(sx, sy, (1.1 + Math.random()*1.4)*sim.dpr, 0, Math.PI*2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // labels (no formulas)
-    ctx.save();
-    ctx.fillStyle = "#0f172a";
-    ctx.globalAlpha = 0.85;
-    ctx.font = `${13*sim.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillText("Проводник", wireX, wireY + wireTh + 10*sim.dpr);
-
-    ctx.fillStyle = "#475569";
-    ctx.fillText("электроны: хаотично + дрейф", wireX, wireY + wireTh + 28*sim.dpr);
-    ctx.restore();
-  }
-
-  function drawThermometer(ctx, x, y, h, T){
-    const w = 16 * sim.dpr;
-    const r = 10 * sim.dpr;
-
-    // outer
-    ctx.save();
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 2 * sim.dpr;
-    roundRect(ctx, x - w, y, w, h, r);
-    ctx.fill(); ctx.stroke();
-
-    // fill based on T in [-20..200]
-    const tCl = clamp((T + 20) / 220, 0, 1);
-    const fh = h * tCl;
-
-    ctx.fillStyle = tCl < 0.5 ? "#60a5fa" : "#fb7185";
-    ctx.globalAlpha = 0.9;
-    roundRect(ctx, x - w + 3*sim.dpr, y + (h - fh) + 3*sim.dpr, w - 6*sim.dpr, fh - 6*sim.dpr, r*0.7);
-    ctx.fill();
-
-    // label
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#0f172a";
-    ctx.font = `${12*sim.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "top";
-    ctx.fillText("T", x - w - 6*sim.dpr, y);
-    ctx.restore();
-  }
-
+  /* ===================== Drawing: simulation canvas ===================== */
   function roundRect(ctx, x, y, w, h, r){
     const rr = Math.min(r, w/2, h/2);
     ctx.beginPath();
@@ -691,7 +485,6 @@
     ctx.moveTo(x1,y1);
     ctx.lineTo(x2,y2);
     ctx.stroke();
-
     const ang = Math.atan2(y2-y1, x2-x1);
     ctx.beginPath();
     ctx.moveTo(x2,y2);
@@ -701,82 +494,200 @@
     ctx.fill();
   }
 
-  /* =========================
-     Drawing: graph R(T)
-  ========================== */
+  function drawThermometer(ctx, x, y, h, T){
+    const w = 16 * sim.dpr;
+    const r = 10 * sim.dpr;
+
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2 * sim.dpr;
+    roundRect(ctx, x - w, y, w, h, r);
+    ctx.fill(); ctx.stroke();
+
+    const Tmin = parseFloat(Tslider.min);
+    const Tmax = parseFloat(Tslider.max);
+    const tCl = clamp((T - Tmin) / (Tmax - Tmin), 0, 1);
+    const fh = h * tCl;
+
+    ctx.fillStyle = tCl < 0.6 ? "#60a5fa" : "#fb7185";
+    ctx.globalAlpha = 0.9;
+    roundRect(ctx, x - w + 3*sim.dpr, y + (h - fh) + 3*sim.dpr, w - 6*sim.dpr, Math.max(0, fh - 6*sim.dpr), r*0.7);
+    ctx.fill();
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `${12*sim.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText("T", x - w - 6*sim.dpr, y);
+    ctx.restore();
+  }
+
+  function drawSim(dt){
+    const ctx = sim.ctx;
+    const W = sim.w, H = sim.h;
+    ctx.clearRect(0,0,W,H);
+
+    const p = getParams();
+
+    const centerY = H * 0.55;
+
+    // mapping from L and S
+    const Lnorm = (p.L - 0.2) / (3.0 - 0.2);
+    const Snorm = (p.S_mm2 - 0.5) / (10 - 0.5);
+
+    const wireLen = lerp(W * 0.58, W * 0.88, clamp(Lnorm,0,1));
+    const wireTh  = lerp(H * 0.09, H * 0.22, clamp(Snorm,0,1));
+    const wireX = (W - wireLen) * 0.5;
+    const wireY = centerY - wireTh * 0.5;
+
+    // subtle grid
+    ctx.save();
+    ctx.globalAlpha = 0.06;
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 1 * sim.dpr;
+    const step = 22 * sim.dpr;
+    for (let x=0; x<=W; x+=step){
+      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
+    }
+    for (let y=0; y<=H; y+=step){
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+    }
+    ctx.restore();
+
+    // wire
+    ctx.save();
+    ctx.fillStyle = "#e5e7eb";
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2 * sim.dpr;
+    roundRect(ctx, wireX, wireY, wireLen, wireTh, 14 * sim.dpr);
+    ctx.fill(); ctx.stroke();
+
+    // terminals
+    const termW = 16 * sim.dpr;
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillRect(wireX - termW, wireY + wireTh*0.25, termW, wireTh*0.5);
+    ctx.fillRect(wireX + wireLen, wireY + wireTh*0.25, termW, wireTh*0.5);
+    ctx.restore();
+
+    // thermometer
+    drawThermometer(ctx, W - 20*sim.dpr, 18*sim.dpr, H*0.55, p.T);
+
+    // current arrow (conventional)
+    ctx.save();
+    ctx.strokeStyle = "#2563eb";
+    ctx.fillStyle = "#2563eb";
+    ctx.lineWidth = 3 * sim.dpr;
+    const ax1 = wireX + wireLen*0.15;
+    const ax2 = wireX + wireLen*0.85;
+    const ay = wireY - 20 * sim.dpr;
+    drawArrow(ctx, ax1, ay, ax2, ay, 10*sim.dpr);
+    ctx.font = `${14*sim.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("I", (ax1+ax2)/2, ay - 4*sim.dpr);
+    ctx.restore();
+
+    // electron movement (visual): jitter depends on T, drift depends on R
+    const Tmin = parseFloat(Tslider.min);
+    const Tmax = parseFloat(Tslider.max);
+    const Tn = clamp((p.T - Tmin) / (Tmax - Tmin), 0, 1);
+
+    const jitter = lerp(0.08, 0.65, Tn) * sim.dpr;
+    const driftBase = 0.55; // visual
+    const drift = (driftBase / (1 + p.R * 10)) * sim.dpr; // bigger R -> slower drift
+    const driftVX = -drift; // opposite to conventional current
+
+    if (running){
+      for (const e of electrons){
+        const rx = (Math.random()*2 - 1) * jitter;
+        const ry = (Math.random()*2 - 1) * jitter;
+
+        e.vx = 0.85 * e.vx + 0.15 * (driftVX + rx);
+        e.vy = 0.85 * e.vy + 0.15 * ry;
+
+        const px = e.vx / (wireLen);
+        const py = e.vy / (wireTh);
+
+        e.x += px * dt * 60;
+        e.y += py * dt * 60;
+
+        if (e.x < 0) e.x += 1;
+        if (e.x > 1) e.x -= 1;
+
+        e.y = clamp(e.y, 0, 1);
+        if (e.y <= 0.001 || e.y >= 0.999) e.vy *= -0.6;
+      }
+    }
+
+    ctx.save();
+    ctx.fillStyle = "#0f172a";
+    ctx.globalAlpha = 0.75;
+    for (const e of electrons){
+      const ex = wireX + e.x * wireLen;
+      const ey = wireY + e.y * wireTh;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 2.2*sim.dpr, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // collision hint (visual)
+    ctx.save();
+    ctx.globalAlpha = lerp(0.02, 0.22, Tn);
+    ctx.fillStyle = "#f59e0b";
+    const sparks = Math.round(lerp(4, 26, Tn));
+    for (let i=0;i<sparks;i++){
+      const sx = wireX + Math.random()*wireLen;
+      const sy = wireY + Math.random()*wireTh;
+      ctx.beginPath();
+      ctx.arc(sx, sy, (1.1 + Math.random()*1.4)*sim.dpr, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* ===================== Graph drawing ===================== */
   function drawGraph(){
     const ctx = gr.ctx;
     const W = gr.w, H = gr.h;
     ctx.clearRect(0,0,W,H);
-
-    const p = getParams();
 
     const padL = 54*gr.dpr;
     const padR = 16*gr.dpr;
     const padT = 18*gr.dpr;
     const padB = 48*gr.dpr;
 
-    // axis ranges
-    const Tmin = -20, Tmax = 200;
+    const Tmin = parseFloat(Tslider.min);
+    const Tmax = parseFloat(Tslider.max);
 
-    // choose y-range from current settings at extremes + trace
-    const cur = p;
-    const rAt = (T) => {
-      const mat = cur.mat;
-      let rho = mat.rho0 * (1 + mat.alpha * (T - T0));
-      rho = Math.max(rho, mat.rho0 * 0.2);
-      return rho * (cur.L / (cur.S));
-    };
-
-    let Rmin = Math.min(rAt(Tmin), rAt(Tmax));
-    let Rmax = Math.max(rAt(Tmin), rAt(Tmax));
-
-    for (const pt of trace){
-      Rmin = Math.min(Rmin, pt.R);
-      Rmax = Math.max(Rmax, pt.R);
-    }
-
-    // add margins
-    if (Rmax <= Rmin) Rmax = Rmin + 1e-3;
-    const margin = (Rmax - Rmin) * 0.12;
-    Rmin -= margin;
-    Rmax += margin;
-    Rmin = Math.max(0, Rmin);
+    // fixed y-scale based on current parameters across full temperature range (stable axes)
+    const yMax = computeYMaxAcrossRange(graphMode, Tmin, Tmax);
+    const yMin = 0;
 
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
-    function xToPx(T){
-      const t = (T - Tmin) / (Tmax - Tmin);
-      return padL + t * plotW;
-    }
-    function yToPx(R){
-      const t = (R - Rmin) / (Rmax - Rmin);
-      return padT + (1 - t) * plotH;
-    }
+    const xToPx = (T) => padL + ((T - Tmin) / (Tmax - Tmin)) * plotW;
+    const yToPx = (y) => padT + (1 - (y - yMin) / (yMax - yMin)) * plotH;
 
-    // grid + axes
+    // grid
     ctx.save();
     ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1*gr.dpr;
-    ctx.globalAlpha = 1;
 
-    // vertical grid
-    const xTicks = 6;
+    const xTicks = 6, yTicks = 5;
     for (let i=0; i<=xTicks; i++){
-      const t = i / xTicks;
-      const x = padL + t*plotW;
+      const x = padL + (i/xTicks)*plotW;
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT+plotH); ctx.stroke();
     }
-    // horizontal grid
-    const yTicks = 5;
     for (let i=0; i<=yTicks; i++){
-      const t = i / yTicks;
-      const y = padT + t*plotH;
+      const y = padT + (i/yTicks)*plotH;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL+plotW, y); ctx.stroke();
     }
 
-    // axes darker
+    // axes
     ctx.strokeStyle = "#94a3b8";
     ctx.lineWidth = 2*gr.dpr;
     ctx.beginPath();
@@ -785,7 +696,7 @@
     ctx.lineTo(padL+plotW, padT+plotH);
     ctx.stroke();
 
-    // labels
+    // axis labels (short)
     ctx.fillStyle = "#0f172a";
     ctx.font = `${13*gr.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
     ctx.textAlign = "center";
@@ -797,27 +708,28 @@
     ctx.rotate(-Math.PI/2);
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    ctx.fillText("R (Ом)", 0, 0);
+    ctx.fillText(graphMode === "R" ? "R (Ом)" : "ρ (Ω·м)", 0, 0);
     ctx.restore();
 
-    // tick labels (x)
+    // ticks
     ctx.fillStyle = "#475569";
     ctx.font = `${12*gr.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+
+    // x ticks: include absolute zero mark label near Tmin
+    ctx.textAlign = "center";
     ctx.textBaseline = "top";
     for (let i=0; i<=xTicks; i++){
       const Tt = Math.round(lerp(Tmin, Tmax, i/xTicks));
-      const x = xToPx(Tt);
-      ctx.textAlign = "center";
-      ctx.fillText(String(Tt), x, padT+plotH + 2*gr.dpr);
+      ctx.fillText(String(Tt), xToPx(Tt), padT+plotH + 2*gr.dpr);
     }
 
-    // tick labels (y)
+    // y ticks
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     for (let i=0; i<=yTicks; i++){
-      const Rv = lerp(Rmin, Rmax, 1 - i/yTicks);
-      const y = yToPx(Rv);
-      ctx.fillText(formatShort(Rv), padL - 8*gr.dpr, y);
+      const yv = lerp(yMin, yMax, 1 - i/yTicks);
+      const label = (graphMode === "R") ? fmtYTick_R(yv) : fmtYTick_rho(yv);
+      ctx.fillText(label, padL - 8*gr.dpr, yToPx(yv));
     }
     ctx.restore();
 
@@ -830,63 +742,72 @@
 
     if (trace.length >= 2){
       ctx.beginPath();
-      const p0 = trace[0];
-      ctx.moveTo(xToPx(p0.T), yToPx(p0.R));
+      const y0 = (graphMode === "R") ? trace[0].R : trace[0].rho;
+      ctx.moveTo(xToPx(trace[0].T), yToPx(y0));
       for (let i=1;i<trace.length;i++){
-        const pt = trace[i];
-        ctx.lineTo(xToPx(pt.T), yToPx(pt.R));
+        const yi = (graphMode === "R") ? trace[i].R : trace[i].rho;
+        ctx.lineTo(xToPx(trace[i].T), yToPx(yi));
       }
       ctx.stroke();
     } else if (trace.length === 1){
-      const pt = trace[0];
+      const y0 = (graphMode === "R") ? trace[0].R : trace[0].rho;
       ctx.beginPath();
-      ctx.arc(xToPx(pt.T), yToPx(pt.R), 2.5*gr.dpr, 0, Math.PI*2);
+      ctx.arc(xToPx(trace[0].T), yToPx(y0), 2.5*gr.dpr, 0, Math.PI*2);
       ctx.stroke();
     }
 
-    // current marker
-    const mx = xToPx(p.T);
-    const my = yToPx(p.R);
+    // current marker (last point)
+    const last = trace[trace.length - 1];
+    if (last){
+      const yv = (graphMode === "R") ? last.R : last.rho;
+      const mx = xToPx(last.T);
+      const my = yToPx(yv);
 
-    ctx.fillStyle = "#0f172a";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3*gr.dpr;
-    ctx.beginPath();
-    ctx.arc(mx, my, 6*gr.dpr, 0, Math.PI*2);
-    ctx.fill();
-    ctx.stroke();
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3*gr.dpr;
+      ctx.beginPath(); ctx.arc(mx, my, 6*gr.dpr, 0, Math.PI*2); ctx.fill(); ctx.stroke();
 
-    // small tooltip
-    ctx.fillStyle = "#0f172a";
-    ctx.font = `${12*gr.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "bottom";
-    const tip = `T=${p.T.toFixed(0)}°C, R=${formatOhm(p.R)}`;
-    ctx.fillText(tip, mx + 10*gr.dpr, my - 10*gr.dpr);
-
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `${12*gr.dpr}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      const tip = (graphMode === "R")
+        ? `T=${last.T.toFixed(0)}°C, R=${formatOhm(last.R)}`
+        : `T=${last.T.toFixed(0)}°C, ρ=${formatRho(last.rho)}`;
+      ctx.fillText(tip, mx + 10*gr.dpr, my - 10*gr.dpr);
+    }
     ctx.restore();
   }
 
-  function formatShort(R){
-    if (R < 1) return (R*1000).toFixed(0) + "мΩ";
-    if (R < 10) return R.toFixed(2);
-    if (R < 100) return R.toFixed(1);
-    return R.toFixed(0);
+  function computeYMaxAcrossRange(mode, Tmin, Tmax){
+    // compute max across endpoints (linear model; stable axes)
+    const p = getParams();
+
+    const yAt = (T) => {
+      const pt = computeAtT(T);
+      return (mode === "R") ? pt.R : pt.rho;
+    };
+
+    const y1 = yAt(Tmin);
+    const y2 = yAt(Tmax);
+    let yMax = Math.max(y1, y2);
+
+    // avoid zero range
+    if (!isFinite(yMax) || yMax <= 0) yMax = 1;
+
+    // small headroom so marker isn't glued to top
+    return yMax * 1.08;
   }
 
-  /* =========================
-     Animation loop
-  ========================== */
+  /* ===================== Loop ===================== */
   function tick(now){
     const n = now || performance.now();
     if (!lastNow) lastNow = n;
     let dt = (n - lastNow) / 1000;
     lastNow = n;
 
-    // stable dt
-    dt = clamp(dt, 0, 1/30);
-
-    if (running) time += dt;
+    dt = clamp(dt, 0, 1/30); // stable on iPhone Safari
 
     drawSim(dt);
     drawGraph();
@@ -894,36 +815,40 @@
     requestAnimationFrame(tick);
   }
 
-  /* =========================
-     Events
-  ========================== */
+  /* ===================== Events ===================== */
   function preventCanvasScroll(){
-    // Prevent iOS scroll when touching canvases
     for (const c of [simCanvas, graphCanvas]){
       c.addEventListener('touchmove', (e) => e.preventDefault(), {passive:false});
     }
   }
 
-  function onTChange(){
-    updateReadouts();
-    pushTracePoint(); // build trace "по мере изменения"
+  function setGraphMode(mode){
+    graphMode = mode;
+    if (mode === "R"){
+      tabR.classList.add('active');
+      tabRho.classList.remove('active');
+      tabR.setAttribute('aria-selected', 'true');
+      tabRho.setAttribute('aria-selected', 'false');
+    } else {
+      tabRho.classList.add('active');
+      tabR.classList.remove('active');
+      tabRho.setAttribute('aria-selected', 'true');
+      tabR.setAttribute('aria-selected', 'false');
+    }
+    // redraw next frame automatically
   }
 
-  function onOtherParamChange(reason){
-    updateReadouts();
-    clearTrace(reason);
-    resetElectrons();
-  }
+  tabR.addEventListener('click', () => setGraphMode("R"));
+  tabRho.addEventListener('click', () => setGraphMode("rho"));
 
   btnRun.addEventListener('click', () => {
     running = !running;
     btnRun.textContent = running ? "Пауза" : "Старт";
-    btnRun.classList.toggle('primary', !running); // keep primary look for Start
     if (!running) btnRun.classList.add('primary');
+    else btnRun.classList.remove('primary');
   });
 
   btnReset.addEventListener('click', () => {
-    // reset UI values
     matSelect.value = "cu";
     Tslider.value = "20";
     Lslider.value = "1.00";
@@ -934,43 +859,56 @@
     btnRun.textContent = "Старт";
     btnRun.classList.add('primary');
 
-    time = 0;
     updateReadouts();
-    clearTrace("сброс");
+    clearTrace();
     resetElectrons();
   });
 
-  matSelect.addEventListener('change', () => onOtherParamChange("изменён материал"));
-  Lslider.addEventListener('input', () => onOtherParamChange("изменена длина L"));
-  Sslider.addEventListener('input', () => onOtherParamChange("изменена площадь S"));
+  // Changing material / geometry resets trace (so graph doesn't look "strange")
+  matSelect.addEventListener('change', () => {
+    updateReadouts();
+    clearTrace();
+    resetElectrons();
+  });
+
+  Lslider.addEventListener('input', () => {
+    updateReadouts();
+    clearTrace();
+    resetElectrons();
+  });
+
+  Sslider.addEventListener('input', () => {
+    updateReadouts();
+    clearTrace();
+    resetElectrons();
+  });
+
+  // Temperature: add to trace smoothly
+  Tslider.addEventListener('input', () => {
+    updateReadouts();
+    pushTraceSmooth();
+  });
+
+  // Mass does not affect calculations; keep readouts only
   mslider.addEventListener('input', () => {
-    // mass does NOT affect R; do not clear trace
     mread.textContent = `${parseFloat(mslider.value).toFixed(2)} кг`;
     mval.textContent = `${parseFloat(mslider.value).toFixed(2)} кг`;
   });
 
-  Tslider.addEventListener('input', onTChange);
+  window.addEventListener('resize', resizeAll);
+  window.addEventListener('orientationchange', () => setTimeout(resizeAll, 120));
 
-  window.addEventListener('resize', () => {
-    resizeAll();
-  });
-
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => { resizeAll(); }, 120);
-  });
-
-  /* =========================
-     Init
-  ========================== */
+  /* ===================== Init ===================== */
   function init(){
     sim.ctx = simCanvas.getContext('2d');
-    gr.ctx  = graphCanvas.getContext('2d');
+    gr.ctx = graphCanvas.getContext('2d');
 
     resizeAll();
     preventCanvasScroll();
 
+    setGraphMode("R");
     updateReadouts();
-    clearTrace(null);
+    clearTrace();
     resetElectrons();
 
     requestAnimationFrame(tick);
